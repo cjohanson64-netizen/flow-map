@@ -14,7 +14,7 @@ import {
 import { getInsightsForRegion } from "./tat/insightEngine.js";
 import "./Directory.css";
 
-const rootTatUrl = new URL("../../tat/flowmap/root.tat", import.meta.url).toString();
+const rootTatSourceId = "tat/flowmap/root.tat";
 const MERIDIANS_OVERLAY_STORAGE_KEY = "flowmap.ui.showMeridiansOverlay.v1";
 const HISTORY_STORAGE_KEY = "flowmap.history.v1";
 
@@ -49,7 +49,7 @@ function ErrorPanel({ error }) {
         Implement <code>loadTatGraph()</code> in <code>tatAdapter.js</code> and return the
         normalized graph shape.
       </p>
-      <JsonBlock data={{ rootTatUrl }} />
+      <JsonBlock data={{ rootTatSourceId }} />
     </div>
   );
 }
@@ -81,7 +81,7 @@ export default function FlowMapDebugDirectory({ theme = "dark" }) {
       setError(null);
 
       try {
-        const nextGraph = await loadTatGraph({ rootTatUrl });
+        const nextGraph = await loadTatGraph();
         if (!active) {
           return;
         }
