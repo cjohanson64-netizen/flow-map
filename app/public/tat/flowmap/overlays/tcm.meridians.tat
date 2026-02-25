@@ -1,0 +1,113 @@
+node overlay.tcm.meridians
+
+graft.leaf overlay.tcm.meridians.name = "Twelve Chinese Meridians"
+graft.leaf overlay.tcm.meridians.category = "energetic"
+graft.leaf overlay.tcm.meridians.version = "0.1.0"
+graft.leaf overlay.tcm.meridians.includes = ["12_primary_meridians_simplified", "five_elements"]
+
+# =========================================================
+# LUNG (Yin arm)
+# =========================================================
+node pathway.tcm.lung
+graft.branch overlay.tcm.meridians -> pathway.tcm.lung : pathway
+graft.branch pathway.tcm.lung -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.lung.type = "line"
+graft.leaf pathway.tcm.lung.view = "front"
+graft.leaf pathway.tcm.lung.geometry = [[92,150],[90,156],[86,164],[78,176],[66,194],[58,214],[52,240],[48,270],[46,305],[44,345],[43,390],[42,430]]
+graft.bud pathway.tcm.lung.element = "metal"
+graft.bud pathway.tcm.lung.organ_pair = ["lung","large_intestine"]
+
+# =========================================================
+# HEART (Yin arm)
+# =========================================================
+node pathway.tcm.heart
+graft.branch overlay.tcm.meridians -> pathway.tcm.heart : pathway
+graft.branch pathway.tcm.heart -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.heart.type = "line"
+graft.leaf pathway.tcm.heart.view = "front"
+graft.leaf pathway.tcm.heart.geometry = [[95,176],[90,178],[82,185],[70,200],[60,220],[54,245],[50,275],[48,310],[46,345],[45,380],[48,405]]
+graft.bud pathway.tcm.heart.element = "fire"
+graft.bud pathway.tcm.heart.organ_pair = ["heart","small_intestine"]
+
+# =========================================================
+# PERICARDIUM (Yin arm)
+# =========================================================
+node pathway.tcm.pericardium
+graft.branch overlay.tcm.meridians -> pathway.tcm.pericardium : pathway
+graft.branch pathway.tcm.pericardium -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.pericardium.type = "line"
+graft.leaf pathway.tcm.pericardium.view = "front"
+graft.leaf pathway.tcm.pericardium.geometry = [[107,189],[100,190],[90,192],[78,200],[66,215],[58,235],[52,260],[48,290],[46,325],[45,360],[45,400],[47,440]]
+graft.bud pathway.tcm.pericardium.element = "fire"
+graft.bud pathway.tcm.pericardium.organ_pair = ["pericardium","triple_warmer"]
+
+# =========================================================
+# TRIPLE WARMER (Yang arm) - main channel
+# =========================================================
+node pathway.tcm.tripleWarmer
+graft.branch overlay.tcm.meridians -> pathway.tcm.tripleWarmer : pathway
+graft.branch pathway.tcm.tripleWarmer -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.tripleWarmer.type = "line"
+graft.leaf pathway.tcm.tripleWarmer.view = "front"
+graft.leaf pathway.tcm.tripleWarmer.geometry = [[145,440],[150,410],[153,380],[151,350],[148,310],[146,270],[144,230],[140,190],[130,150],[118,120]]
+graft.bud pathway.tcm.tripleWarmer.element = "fire"
+graft.bud pathway.tcm.tripleWarmer.organ_pair = ["triple_warmer","pericardium"]
+
+# TRIPLE WARMER - ear branch (straight branch)
+node pathway.tcm.tripleWarmer.earBranch
+graft.branch overlay.tcm.meridians -> pathway.tcm.tripleWarmer.earBranch : pathway
+graft.branch pathway.tcm.tripleWarmer.earBranch -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.tripleWarmer.earBranch.type = "line"
+graft.leaf pathway.tcm.tripleWarmer.earBranch.view = "front"
+graft.leaf pathway.tcm.tripleWarmer.earBranch.geometry = [[118,120],[110,95],[102,70]]
+graft.bud pathway.tcm.tripleWarmer.earBranch.element = "fire"
+graft.bud pathway.tcm.tripleWarmer.earBranch.organ_pair = ["triple_warmer","pericardium"]
+
+# =========================================================
+# SMALL INTESTINE (Yang arm)  (corrected: was mislabeled as LI earlier)
+# =========================================================
+node pathway.tcm.smallIntestine
+graft.branch overlay.tcm.meridians -> pathway.tcm.smallIntestine : pathway
+graft.branch pathway.tcm.smallIntestine -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.smallIntestine.type = "line"
+graft.leaf pathway.tcm.smallIntestine.view = "front"
+graft.leaf pathway.tcm.smallIntestine.geometry = [[145,440],[150,420],[153,396],[151,372],[148,333],[149,296],[148,267],[150,221],[149,183],[147,138],[126,122]]
+graft.bud pathway.tcm.smallIntestine.element = "fire"
+graft.bud pathway.tcm.smallIntestine.organ_pair = ["small_intestine","heart"]
+
+# =========================================================
+# STOMACH (Yang leg / front chain)
+# =========================================================
+node pathway.tcm.stomach
+graft.branch overlay.tcm.meridians -> pathway.tcm.stomach : pathway
+graft.branch pathway.tcm.stomach -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.stomach.type = "line"
+graft.leaf pathway.tcm.stomach.view = "front"
+graft.leaf pathway.tcm.stomach.geometry = [[89,0],[88,317],[87,341],[79,367],[81,395],[83,547],[84,592],[84,620],[84,660],[85,690],[82,715]]
+graft.bud pathway.tcm.stomach.element = "earth"
+graft.bud pathway.tcm.stomach.organ_pair = ["stomach","spleen"]
+
+# =========================================================
+# LIVER (Yin leg / inner chain)
+# =========================================================
+node pathway.tcm.liver
+graft.branch overlay.tcm.meridians -> pathway.tcm.liver : pathway
+graft.branch pathway.tcm.liver -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.liver.type = "line"
+graft.leaf pathway.tcm.liver.view = "front"
+graft.leaf pathway.tcm.liver.geometry = [[95,159],[95,298],[96,309],[112,359],[112,371],[113,547],[112,581],[112,616],[112,654],[112,686],[118,713]]
+graft.bud pathway.tcm.liver.element = "wood"
+graft.bud pathway.tcm.liver.organ_pair = ["liver","gall_bladder"]
+
+# =========================================================
+# GALL BLADDER (Yang leg / lateral chain)
+# =========================================================
+node pathway.tcm.gallBladder
+graft.branch overlay.tcm.meridians -> pathway.tcm.gallBladder : pathway
+graft.branch pathway.tcm.gallBladder -> overlay.tcm.meridians : in_pack
+graft.leaf pathway.tcm.gallBladder.type = "line"
+graft.leaf pathway.tcm.gallBladder.view = "front"
+graft.leaf pathway.tcm.gallBladder.geometry = [[74,44],[88,75],[82,154],[68,197],[74,248],[62,330],[70,486],[67,557],[73,630],[71,677],[73,710]]
+graft.bud pathway.tcm.gallBladder.element = "wood"
+graft.bud pathway.tcm.gallBladder.organ_pair = ["gall_bladder","liver"]
+

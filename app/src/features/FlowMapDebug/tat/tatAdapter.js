@@ -1,7 +1,18 @@
 // app/src/features/FlowMapDebug/tat/tatAdapter.js
 
 import { runTat } from "@tat-core/index.js";
-import { tatSourceEntries } from "./tatSources.js";
+
+const FLOWMAP_TAT_PATHS = [
+  "root.tat",
+  "canonical/body.front.tat",
+  "canonical/body.back.tat",
+  "overlays/anatomy.systems.tat",
+  "overlays/chakra.7classic.tat",
+  "overlays/tcm.meridians.tat",
+  "concepts/anatomy.tat",
+  "concepts/chakra7.tat",
+  "concepts/tcm.tat",
+];
 
 function edgeSignature(edge) {
   return JSON.stringify({
@@ -55,11 +66,29 @@ function normalizeGraphV2(rawGraph, sourceUrl) {
   };
 }
 
-export async function loadTatGraph() {
-  const graphs = tatSourceEntries.map(([sourceId, source]) => {
-    const result = runTat(source);
-    return normalizeGraphV2(result?.value, sourceId);
-  });
+function toBaseDir(rootTatUrl) {
+  const normalized = String(rootTatUrl || "").trim();
+  if (!normalized) return "/tat/flowmap/";
+  const idx = normalized.lastIndexOf("/");
+  if (idx < 0) return "/tat/flowmap/";
+  return `${normalized.slice(0, idx + 1)}`;
+}
+
+export async function loadTatGraph({ rootTatUrl }) {
+  const baseDir = toBaseDir(rootTatUrl);
+
+  const graphs = await Promise.all(
+    FLOWMAP_TAT_PATHS.map(async (relativePath) => {
+      const fileUrl = `${baseDir}${relativePath}`;
+      const res = await fetch(fileUrl);
+      if (!res.ok) {
+        throw new Error(`Failed to load TAT file: ${fileUrl}`);
+      }
+      const source = await res.text();
+      const result = runTat(source);
+      return normalizeGraphV2(result?.value, fileUrl);
+    }),
+  );
 
   const nodeSet = new Set();
   const mergedEdges = [];

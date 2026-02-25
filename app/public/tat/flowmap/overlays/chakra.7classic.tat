@@ -1,0 +1,69 @@
+node overlay.chakra.7classic
+
+graft.leaf overlay.chakra.7classic.name = "Seven Chakra Centers"
+graft.leaf overlay.chakra.7classic.category = "energetic"
+graft.leaf overlay.chakra.7classic.version = "0.1.0"
+graft.leaf overlay.chakra.7classic.school = "classic_vertical_7"
+
+# 7 pathways (points)
+node pathway.chakra7.root
+node pathway.chakra7.sacral
+node pathway.chakra7.solarPlexus
+node pathway.chakra7.heart
+node pathway.chakra7.throat
+node pathway.chakra7.thirdEye
+node pathway.chakra7.crown
+
+# Pack -> pathway edges
+graft.branch overlay.chakra.7classic -> pathway.chakra7.root        : pathway
+graft.branch overlay.chakra.7classic -> pathway.chakra7.sacral      : pathway
+graft.branch overlay.chakra.7classic -> pathway.chakra7.solarPlexus : pathway
+graft.branch overlay.chakra.7classic -> pathway.chakra7.heart       : pathway
+graft.branch overlay.chakra.7classic -> pathway.chakra7.throat      : pathway
+graft.branch overlay.chakra.7classic -> pathway.chakra7.thirdEye    : pathway
+graft.branch overlay.chakra.7classic -> pathway.chakra7.crown       : pathway
+
+# Reverse edges (pathway -> pack)
+graft.branch pathway.chakra7.root        -> overlay.chakra.7classic : in_pack
+graft.branch pathway.chakra7.sacral      -> overlay.chakra.7classic : in_pack
+graft.branch pathway.chakra7.solarPlexus -> overlay.chakra.7classic : in_pack
+graft.branch pathway.chakra7.heart       -> overlay.chakra.7classic : in_pack
+graft.branch pathway.chakra7.throat      -> overlay.chakra.7classic : in_pack
+graft.branch pathway.chakra7.thirdEye    -> overlay.chakra.7classic : in_pack
+graft.branch pathway.chakra7.crown       -> overlay.chakra.7classic : in_pack
+
+# Geometry (front view, approximate in your current coordinate space)
+graft.leaf pathway.chakra7.root.type = "point"
+graft.leaf pathway.chakra7.root.view = "both"
+graft.leaf pathway.chakra7.root.geometry = [96,340]
+graft.bud  pathway.chakra7.root.index = 1
+
+graft.leaf pathway.chakra7.sacral.type = "point"
+graft.leaf pathway.chakra7.sacral.view = "both"
+graft.leaf pathway.chakra7.sacral.geometry = [96,286]
+graft.bud  pathway.chakra7.sacral.index = 2
+
+graft.leaf pathway.chakra7.solarPlexus.type = "point"
+graft.leaf pathway.chakra7.solarPlexus.view = "both"
+graft.leaf pathway.chakra7.solarPlexus.geometry = [96,228]
+graft.bud  pathway.chakra7.solarPlexus.index = 3
+
+graft.leaf pathway.chakra7.heart.type = "point"
+graft.leaf pathway.chakra7.heart.view = "both"
+graft.leaf pathway.chakra7.heart.geometry = [96,160]
+graft.bud  pathway.chakra7.heart.index = 4
+
+graft.leaf pathway.chakra7.throat.type = "point"
+graft.leaf pathway.chakra7.throat.view = "both"
+graft.leaf pathway.chakra7.throat.geometry = [96,104]
+graft.bud  pathway.chakra7.throat.index = 5
+
+graft.leaf pathway.chakra7.thirdEye.type = "point"
+graft.leaf pathway.chakra7.thirdEye.view = "both"
+graft.leaf pathway.chakra7.thirdEye.geometry = [96,60]
+graft.bud  pathway.chakra7.thirdEye.index = 6
+
+graft.leaf pathway.chakra7.crown.type = "point"
+graft.leaf pathway.chakra7.crown.view = "both"
+graft.leaf pathway.chakra7.crown.geometry = [96,40]
+graft.bud  pathway.chakra7.crown.index = 7

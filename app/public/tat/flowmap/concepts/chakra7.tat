@@ -1,0 +1,72 @@
+node concepts.chakra7
+graft.leaf concepts.chakra7.pack = "overlay.chakra.7classic"
+
+# Root
+node concept.chakra7.root
+graft.branch concepts.chakra7 -> concept.chakra7.root : concept
+graft.branch concept.chakra7.root -> pathway.chakra7.root : describes
+graft.leaf concept.chakra7.root.title = "Root Center"
+graft.leaf concept.chakra7.root.tags = ["grounding","safety","stability","belonging"]
+graft.leaf concept.chakra7.root.description = "Often associated with safety, stability, and the feeling of being supported."
+graft.leaf concept.chakra7.root.prompts = ["Do you feel supported right now?","What helps you feel grounded?"]
+graft.leaf pathway.chakra7.root.color = "#E53935"
+
+# Sacral
+node concept.chakra7.sacral
+graft.branch concepts.chakra7 -> concept.chakra7.sacral : concept
+graft.branch concept.chakra7.sacral -> pathway.chakra7.sacral : describes
+graft.leaf concept.chakra7.sacral.title = "Sacral Center"
+graft.leaf concept.chakra7.sacral.tags = ["feeling","creativity","pleasure","flow"]
+graft.leaf concept.chakra7.sacral.description = "Often associated with emotion, creativity, intimacy, and allowing life to move through you."
+graft.leaf concept.chakra7.sacral.prompts = ["What are you feeling in your body right now?","Where do you want more flow or ease?"]
+graft.leaf pathway.chakra7.sacral.color = "#FB8C00"
+
+# Solar Plexus
+node concept.chakra7.solarPlexus
+graft.branch concepts.chakra7 -> concept.chakra7.solarPlexus : concept
+graft.branch concept.chakra7.solarPlexus -> pathway.chakra7.solarPlexus : describes
+graft.leaf concept.chakra7.solarPlexus.title = "Solar Plexus Center"
+graft.leaf concept.chakra7.solarPlexus.tags = ["agency","confidence","choice","will"]
+graft.leaf concept.chakra7.solarPlexus.description = "Often associated with agency, confidence, boundaries, and the ability to choose your next step."
+graft.leaf concept.chakra7.solarPlexus.prompts = ["Where do you feel strong or uncertain today?","What boundary would support you right now?"]
+graft.leaf pathway.chakra7.solarPlexus.color = "#FDD835"
+
+# Heart
+node concept.chakra7.heart
+graft.branch concepts.chakra7 -> concept.chakra7.heart : concept
+graft.branch concept.chakra7.heart -> pathway.chakra7.heart : describes
+graft.leaf concept.chakra7.heart.title = "Heart Center"
+graft.leaf concept.chakra7.heart.tags = ["connection","grief","compassion","openness"]
+graft.leaf concept.chakra7.heart.description = "Often associated with connection, tenderness, and the ability to receive and offer care."
+graft.leaf concept.chakra7.heart.prompts = ["What feels open or guarded right now?","Where do you want more connection?"]
+graft.leaf pathway.chakra7.heart.color = "#43A047"
+
+# Throat
+node concept.chakra7.throat
+graft.branch concepts.chakra7 -> concept.chakra7.throat : concept
+graft.branch concept.chakra7.throat -> pathway.chakra7.throat : describes
+graft.leaf concept.chakra7.throat.title = "Throat Center"
+graft.leaf concept.chakra7.throat.tags = ["expression","truth","voice","clarity"]
+graft.leaf concept.chakra7.throat.description = "Often associated with expression, truth-telling, and giving your inner experience a voice."
+graft.leaf concept.chakra7.throat.prompts = ["What do you want to say but haven’t said?","Where can you be a little more honest with yourself?"]
+graft.leaf pathway.chakra7.throat.color = "#1E88E5"
+
+# Third Eye
+node concept.chakra7.thirdEye
+graft.branch concepts.chakra7 -> concept.chakra7.thirdEye : concept
+graft.branch concept.chakra7.thirdEye -> pathway.chakra7.thirdEye : describes
+graft.leaf concept.chakra7.thirdEye.title = "Third Eye Center"
+graft.leaf concept.chakra7.thirdEye.tags = ["intuition","insight","pattern","perspective"]
+graft.leaf concept.chakra7.thirdEye.description = "Often associated with insight, intuition, and seeing patterns with clarity."
+graft.leaf concept.chakra7.thirdEye.prompts = ["What pattern are you noticing lately?","If you trusted your intuition, what would it say?"]
+graft.leaf pathway.chakra7.thirdEye.color = "#3949AB"
+
+# Crown
+node concept.chakra7.crown
+graft.branch concepts.chakra7 -> concept.chakra7.crown : concept
+graft.branch concept.chakra7.crown -> pathway.chakra7.crown : describes
+graft.leaf concept.chakra7.crown.title = "Crown Center"
+graft.leaf concept.chakra7.crown.tags = ["meaning","perspective","connection_to_whole"]
+graft.leaf concept.chakra7.crown.description = "Often associated with meaning, perspective, and connection to something larger."
+graft.leaf concept.chakra7.crown.prompts = ["What gives you meaning lately?","Where do you feel connected to the whole?"]
+graft.leaf pathway.chakra7.crown.color = "#8E24AA"

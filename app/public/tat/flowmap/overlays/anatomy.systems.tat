@@ -1,0 +1,53 @@
+node overlay.anatomy.systems
+
+graft.leaf overlay.anatomy.systems.name = "Body Systems"
+graft.leaf overlay.anatomy.systems.category = "anatomical"
+graft.leaf overlay.anatomy.systems.version = "0.1.0"
+
+# --- Pathways (region-based MVP) ---
+node pathway.anatomy.muscular.upperTorso
+node pathway.anatomy.skeletal.thorax
+node pathway.anatomy.nervous.upperTorso
+node pathway.anatomy.muscular.upperTorso.back
+node pathway.anatomy.skeletal.thorax.back
+node pathway.anatomy.nervous.upperTorso.back
+
+graft.branch overlay.anatomy.systems -> pathway.anatomy.muscular.upperTorso : pathway
+graft.branch overlay.anatomy.systems -> pathway.anatomy.skeletal.thorax     : pathway
+graft.branch overlay.anatomy.systems -> pathway.anatomy.nervous.upperTorso  : pathway
+graft.branch overlay.anatomy.systems -> pathway.anatomy.muscular.upperTorso.back : pathway
+graft.branch overlay.anatomy.systems -> pathway.anatomy.skeletal.thorax.back     : pathway
+graft.branch overlay.anatomy.systems -> pathway.anatomy.nervous.upperTorso.back  : pathway
+
+# Reverse edges (pathway -> pack)
+graft.branch pathway.anatomy.muscular.upperTorso -> overlay.anatomy.systems : in_pack
+graft.branch pathway.anatomy.skeletal.thorax     -> overlay.anatomy.systems : in_pack
+graft.branch pathway.anatomy.nervous.upperTorso  -> overlay.anatomy.systems : in_pack
+graft.branch pathway.anatomy.muscular.upperTorso.back -> overlay.anatomy.systems : in_pack
+graft.branch pathway.anatomy.skeletal.thorax.back     -> overlay.anatomy.systems : in_pack
+graft.branch pathway.anatomy.nervous.upperTorso.back  -> overlay.anatomy.systems : in_pack
+
+graft.leaf pathway.anatomy.muscular.upperTorso.type = "region"
+graft.leaf pathway.anatomy.muscular.upperTorso.view = "front"
+graft.leaf pathway.anatomy.muscular.upperTorso.regions = ["region.front.leftShoulder","region.front.rightShoulder","region.front.chest"]
+
+graft.leaf pathway.anatomy.skeletal.thorax.type = "region"
+graft.leaf pathway.anatomy.skeletal.thorax.view = "front"
+graft.leaf pathway.anatomy.skeletal.thorax.regions = ["region.front.chest"]
+
+graft.leaf pathway.anatomy.nervous.upperTorso.type = "region"
+graft.leaf pathway.anatomy.nervous.upperTorso.view = "front"
+graft.leaf pathway.anatomy.nervous.upperTorso.regions = ["region.front.leftShoulder","region.front.rightShoulder","region.front.chest","region.front.neck"]
+
+# --- Back pathways (derived from front mapping) ---
+graft.leaf pathway.anatomy.muscular.upperTorso.back.type = "region"
+graft.leaf pathway.anatomy.muscular.upperTorso.back.view = "back"
+graft.leaf pathway.anatomy.muscular.upperTorso.back.regions = ["region.back.leftShoulder","region.back.rightShoulder","region.back.upperBack"]
+
+graft.leaf pathway.anatomy.skeletal.thorax.back.type = "region"
+graft.leaf pathway.anatomy.skeletal.thorax.back.view = "back"
+graft.leaf pathway.anatomy.skeletal.thorax.back.regions = ["region.back.upperBack"]
+
+graft.leaf pathway.anatomy.nervous.upperTorso.back.type = "region"
+graft.leaf pathway.anatomy.nervous.upperTorso.back.view = "back"
+graft.leaf pathway.anatomy.nervous.upperTorso.back.regions = ["region.back.leftShoulder","region.back.rightShoulder","region.back.upperBack","region.back.neck"]

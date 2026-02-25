@@ -1,0 +1,184 @@
+node canonical.body.front
+
+graft.leaf canonical.body.front.view = "front"
+graft.leaf canonical.body.front.units = "px"
+graft.leaf canonical.body.front.coordinate_space = "flowmap_v1_front"
+
+# =========================================================
+# Head / Neck / Shoulders
+# =========================================================
+
+node region.front.head
+node region.front.neck
+node region.front.leftShoulder
+node region.front.rightShoulder
+
+graft.branch canonical.body.front -> region.front.head : region
+graft.branch canonical.body.front -> region.front.neck : region
+graft.branch canonical.body.front -> region.front.leftShoulder : region
+graft.branch canonical.body.front -> region.front.rightShoulder : region
+
+graft.leaf region.front.head.name = "Head"
+graft.leaf region.front.head.polygon = [[76,32],[116,32],[122,86],[70,86]]
+
+graft.leaf region.front.neck.name = "Neck"
+graft.leaf region.front.neck.polygon = [[84,88],[108,88],[104,120],[88,120]]
+
+graft.leaf region.front.leftShoulder.name = "Left Shoulder"
+graft.leaf region.front.leftShoulder.polygon =
+  [[48,132],[64,122],[82,140],[74,176],[54,168]]
+
+graft.leaf region.front.rightShoulder.name = "Right Shoulder"
+graft.leaf region.front.rightShoulder.polygon =
+  [[144,132],[128,122],[110,140],[118,176],[138,168]]
+
+# =========================================================
+# Chest / Abdomen / Pelvis
+# =========================================================
+
+node region.front.chest
+node region.front.upperAbdomen
+node region.front.lowerAbdomen
+node region.front.pelvis
+
+graft.branch canonical.body.front -> region.front.chest : region
+graft.branch canonical.body.front -> region.front.upperAbdomen : region
+graft.branch canonical.body.front -> region.front.lowerAbdomen : region
+graft.branch canonical.body.front -> region.front.pelvis : region
+
+graft.leaf region.front.chest.name = "Chest"
+graft.leaf region.front.chest.polygon = [[62,120],[130,120],[134,200],[58,200]]
+
+graft.leaf region.front.upperAbdomen.name = "Upper Abdomen"
+graft.leaf region.front.upperAbdomen.polygon = [[66,200],[126,200],[122,255],[70,255]]
+
+graft.leaf region.front.lowerAbdomen.name = "Lower Abdomen"
+graft.leaf region.front.lowerAbdomen.polygon = [[70,255],[122,255],[118,310],[74,310]]
+
+graft.leaf region.front.pelvis.name = "Pelvis / Hips"
+graft.leaf region.front.pelvis.polygon = [[68,310],[124,310],[130,370],[62,370]]
+
+# =========================================================
+# Arms (simplified holistic zones)
+# =========================================================
+
+node region.front.leftUpperArm
+node region.front.rightUpperArm
+
+graft.branch canonical.body.front -> region.front.leftUpperArm : region
+graft.branch canonical.body.front -> region.front.rightUpperArm : region
+
+graft.leaf region.front.leftUpperArm.name = "Left Upper Arm"
+graft.leaf region.front.leftUpperArm.polygon =
+  [[34,160],[54,170],[64,235],[54,270],[36,235]]
+
+graft.leaf region.front.rightUpperArm.name = "Right Upper Arm"
+graft.leaf region.front.rightUpperArm.polygon =
+  [[158,160],[138,170],[128,235],[138,270],[156,235]]
+
+# =========================================================
+# Lower Body (Front)
+# =========================================================
+
+node region.front.leftThigh
+node region.front.rightThigh
+
+graft.branch canonical.body.front -> region.front.leftThigh : region
+graft.branch canonical.body.front -> region.front.rightThigh : region
+
+graft.leaf region.front.leftThigh.name = "Left Thigh"
+graft.leaf region.front.leftThigh.polygon =
+  [[72,375],[92,375],[96,470],[86,545],[66,545],[62,470]]
+
+graft.leaf region.front.rightThigh.name = "Right Thigh"
+graft.leaf region.front.rightThigh.polygon =
+  [[120,375],[100,375],[96,470],[106,545],[126,545],[130,470]]
+
+node region.front.leftKnee
+node region.front.rightKnee
+
+graft.branch canonical.body.front -> region.front.leftKnee : region
+graft.branch canonical.body.front -> region.front.rightKnee : region
+
+graft.leaf region.front.leftKnee.name = "Left Knee"
+graft.leaf region.front.leftKnee.polygon =
+  [[68,545],[90,545],[94,565],[90,590],[68,590],[64,565]]
+
+graft.leaf region.front.rightKnee.name = "Right Knee"
+graft.leaf region.front.rightKnee.polygon =
+  [[102,545],[124,545],[128,565],[124,590],[102,590],[98,565]]
+
+node region.front.leftLowerLeg
+node region.front.rightLowerLeg
+
+graft.branch canonical.body.front -> region.front.leftLowerLeg : region
+graft.branch canonical.body.front -> region.front.rightLowerLeg : region
+
+graft.leaf region.front.leftLowerLeg.name = "Left Lower Leg"
+graft.leaf region.front.leftLowerLeg.polygon =
+  [[66,590],[90,590],[94,640],[90,690],[66,690],[62,640]]
+
+graft.leaf region.front.rightLowerLeg.name = "Right Lower Leg"
+graft.leaf region.front.rightLowerLeg.polygon =
+  [[102,590],[126,590],[130,640],[126,690],[102,690],[98,640]]
+
+node region.front.leftAnkle
+node region.front.rightAnkle
+
+graft.branch canonical.body.front -> region.front.leftAnkle : region
+graft.branch canonical.body.front -> region.front.rightAnkle : region
+
+graft.leaf region.front.leftAnkle.name = "Left Ankle"
+graft.leaf region.front.leftAnkle.polygon =
+  [[64,690],[92,690],[94,705],[88,715],[68,715],[62,705]]
+
+graft.leaf region.front.rightAnkle.name = "Right Ankle"
+graft.leaf region.front.rightAnkle.polygon =
+  [[100,690],[128,690],[130,705],[124,715],[104,715],[98,705]]
+
+node region.front.leftFoot
+node region.front.rightFoot
+
+graft.branch canonical.body.front -> region.front.leftFoot : region
+graft.branch canonical.body.front -> region.front.rightFoot : region
+
+graft.leaf region.front.leftFoot.name = "Left Foot"
+graft.leaf region.front.leftFoot.polygon =
+  [[58,710],[90,710],[96,720],[84,720],[62,720],[52,720]]
+
+graft.leaf region.front.rightFoot.name = "Right Foot"
+graft.leaf region.front.rightFoot.polygon =
+  [[102,710],[134,710],[140,720],[128,720],[106,720],[96,720]]
+
+# =========================================================
+# Explicit UI scan order (top → bottom, left → right)
+# =========================================================
+
+graft.bud region.front.head.scan_order = 10
+graft.bud region.front.neck.scan_order = 20
+
+graft.bud region.front.leftShoulder.scan_order = 30
+graft.bud region.front.rightShoulder.scan_order = 31
+
+graft.bud region.front.leftUpperArm.scan_order = 40
+graft.bud region.front.rightUpperArm.scan_order = 41
+
+graft.bud region.front.chest.scan_order = 50
+graft.bud region.front.upperAbdomen.scan_order = 60
+graft.bud region.front.lowerAbdomen.scan_order = 70
+graft.bud region.front.pelvis.scan_order = 80
+
+graft.bud region.front.leftThigh.scan_order = 90
+graft.bud region.front.rightThigh.scan_order = 91
+
+graft.bud region.front.leftKnee.scan_order = 100
+graft.bud region.front.rightKnee.scan_order = 101
+
+graft.bud region.front.leftLowerLeg.scan_order = 110
+graft.bud region.front.rightLowerLeg.scan_order = 111
+
+graft.bud region.front.leftAnkle.scan_order = 120
+graft.bud region.front.rightAnkle.scan_order = 121
+
+graft.bud region.front.leftFoot.scan_order = 130
+graft.bud region.front.rightFoot.scan_order = 131
