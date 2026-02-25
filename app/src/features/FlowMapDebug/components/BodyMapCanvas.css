@@ -1,0 +1,81 @@
+.body-map__header {
+  border-bottom: 1px solid var(--flow-border);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+}
+
+.body-map__controls {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+
+.body-map__pack-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.body-map__toggle-btn {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-control-border);
+  border-radius: 6px;
+  color: var(--flow-control-text);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.body-map__toggle-btn--active {
+  background: var(--flow-control-bg-active);
+  border-color: var(--flow-control-border-active);
+  font-weight: 700;
+}
+
+.body-map__pack-btn {
+  border: 1px solid var(--flow-control-border);
+  border-radius: 999px;
+  color: var(--flow-control-text);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.body-map__pack-btn--on {
+  background: var(--flow-control-bg-active);
+  color: var(--flow-control-text);
+}
+
+.body-map__pack-btn--off {
+  background: var(--flow-control-bg-muted);
+  color: var(--flow-control-text-muted);
+}
+
+.body-map__canvas-wrap {
+  display: grid;
+  justify-items: center;
+  padding: 12px;
+}
+
+.body-map__svg {
+  border: 1px solid var(--flow-border);
+  border-radius: 8px;
+  height: auto;
+  max-width: 420px;
+  width: 100%;
+}
+
+.body-map__region {
+  cursor: pointer;
+  fill: transparent;
+}
+
+.body-map__region-hit {
+  cursor: pointer;
+}
+
+.body-map__region-selected {
+  fill: url(#regionOverlayGradientSelected);
+}

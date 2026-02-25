@@ -1,0 +1,168 @@
+node canonical.body.back
+
+graft.leaf canonical.body.back.view = "back"
+graft.leaf canonical.body.back.units = "px"
+graft.leaf canonical.body.back.coordinate_space = "flowmap_v1_back"
+
+# =========================================================
+# Head / Neck / Shoulders
+# =========================================================
+
+node region.back.head
+node region.back.neck
+node region.back.leftShoulder
+node region.back.rightShoulder
+
+graft.branch canonical.body.back -> region.back.head : region
+graft.branch canonical.body.back -> region.back.neck : region
+graft.branch canonical.body.back -> region.back.leftShoulder : region
+graft.branch canonical.body.back -> region.back.rightShoulder : region
+
+graft.leaf region.back.head.name = "Head (Back)"
+graft.leaf region.back.head.polygon = [[74,32],[118,32],[124,86],[68,86]]
+
+graft.leaf region.back.neck.name = "Neck (Back)"
+graft.leaf region.back.neck.polygon = [[84,86],[108,86],[106,122],[86,122]]
+
+graft.leaf region.back.leftShoulder.name = "Left Shoulder (Back)"
+graft.leaf region.back.leftShoulder.polygon = [[44,132],[64,118],[84,140],[76,180],[52,172]]
+
+graft.leaf region.back.rightShoulder.name = "Right Shoulder (Back)"
+graft.leaf region.back.rightShoulder.polygon = [[148,132],[128,118],[108,140],[116,180],[140,172]]
+
+# =========================================================
+# Upper / Mid / Lower Back (felt zones)
+# =========================================================
+
+node region.back.upperBack
+node region.back.midBack
+node region.back.lowerBack
+node region.back.sacrum
+
+graft.branch canonical.body.back -> region.back.upperBack : region
+graft.branch canonical.body.back -> region.back.midBack : region
+graft.branch canonical.body.back -> region.back.lowerBack : region
+graft.branch canonical.body.back -> region.back.sacrum : region
+
+graft.leaf region.back.upperBack.name = "Upper Back"
+graft.leaf region.back.upperBack.polygon = [[56,122],[136,122],[146,215],[46,215]]
+
+graft.leaf region.back.midBack.name = "Mid Back"
+graft.leaf region.back.midBack.polygon = [[62,215],[130,215],[126,270],[66,270]]
+
+graft.leaf region.back.lowerBack.name = "Lower Back"
+graft.leaf region.back.lowerBack.polygon = [[66,270],[126,270],[122,320],[70,320]]
+
+graft.leaf region.back.sacrum.name = "Sacrum / Low Pelvis"
+graft.leaf region.back.sacrum.polygon = [[62,320],[130,320],[136,365],[56,365]]
+
+# =========================================================
+# Arms (Back)
+# =========================================================
+
+node region.back.leftUpperArm
+node region.back.rightUpperArm
+
+graft.branch canonical.body.back -> region.back.leftUpperArm : region
+graft.branch canonical.body.back -> region.back.rightUpperArm : region
+
+graft.leaf region.back.leftUpperArm.name = "Left Upper Arm (Back)"
+graft.leaf region.back.leftUpperArm.polygon = [[28,160],[52,172],[62,240],[52,278],[30,240]]
+
+graft.leaf region.back.rightUpperArm.name = "Right Upper Arm (Back)"
+graft.leaf region.back.rightUpperArm.polygon = [[164,160],[140,172],[130,240],[140,278],[162,240]]
+
+# =========================================================
+# Glutes / Upper Legs (Back)
+# =========================================================
+
+node region.back.leftGlute
+node region.back.rightGlute
+node region.back.leftHamstring
+node region.back.rightHamstring
+
+graft.branch canonical.body.back -> region.back.leftGlute : region
+graft.branch canonical.body.back -> region.back.rightGlute : region
+graft.branch canonical.body.back -> region.back.leftHamstring : region
+graft.branch canonical.body.back -> region.back.rightHamstring : region
+
+graft.leaf region.back.leftGlute.name = "Left Glute / Hip (Back)"
+graft.leaf region.back.leftGlute.polygon = [[58,365],[92,365],[96,420],[82,450],[58,450],[52,420]]
+
+graft.leaf region.back.rightGlute.name = "Right Glute / Hip (Back)"
+graft.leaf region.back.rightGlute.polygon = [[134,365],[100,365],[96,420],[110,450],[134,450],[140,420]]
+
+graft.leaf region.back.leftHamstring.name = "Left Upper Leg (Back)"
+graft.leaf region.back.leftHamstring.polygon = [[60,450],[84,450],[90,520],[84,585],[60,585],[54,520]]
+
+graft.leaf region.back.rightHamstring.name = "Right Upper Leg (Back)"
+graft.leaf region.back.rightHamstring.polygon = [[132,450],[108,450],[102,520],[108,585],[132,585],[138,520]]
+
+# =========================================================
+# Knees / Lower Legs / Feet (Back)
+# =========================================================
+
+node region.back.leftKnee
+node region.back.rightKnee
+node region.back.leftLowerLeg
+node region.back.rightLowerLeg
+node region.back.leftFoot
+node region.back.rightFoot
+
+graft.branch canonical.body.back -> region.back.leftKnee : region
+graft.branch canonical.body.back -> region.back.rightKnee : region
+graft.branch canonical.body.back -> region.back.leftLowerLeg : region
+graft.branch canonical.body.back -> region.back.rightLowerLeg : region
+graft.branch canonical.body.back -> region.back.leftFoot : region
+graft.branch canonical.body.back -> region.back.rightFoot : region
+
+graft.leaf region.back.leftKnee.name = "Left Knee (Back)"
+graft.leaf region.back.leftKnee.polygon = [[60,585],[84,585],[90,605],[84,625],[60,625],[54,605]]
+
+graft.leaf region.back.rightKnee.name = "Right Knee (Back)"
+graft.leaf region.back.rightKnee.polygon = [[132,585],[108,585],[102,605],[108,625],[132,625],[138,605]]
+
+graft.leaf region.back.leftLowerLeg.name = "Left Lower Leg (Back)"
+graft.leaf region.back.leftLowerLeg.polygon = [[58,625],[86,625],[92,675],[86,700],[58,700],[52,675]]
+
+graft.leaf region.back.rightLowerLeg.name = "Right Lower Leg (Back)"
+graft.leaf region.back.rightLowerLeg.polygon = [[134,625],[106,625],[100,675],[106,700],[134,700],[140,675]]
+
+graft.leaf region.back.leftFoot.name = "Left Foot (Back)"
+graft.leaf region.back.leftFoot.polygon = [[58,700],[88,700],[96,720],[82,720],[60,720],[50,720]]
+
+graft.leaf region.back.rightFoot.name = "Right Foot (Back)"
+graft.leaf region.back.rightFoot.polygon = [[104,700],[134,700],[142,720],[132,720],[110,720],[96,720]]
+
+# =========================================================
+# Explicit UI scan order (top → bottom, left → right)
+# =========================================================
+
+graft.bud region.back.head.scan_order = 10
+graft.bud region.back.neck.scan_order = 20
+
+graft.bud region.back.leftShoulder.scan_order = 30
+graft.bud region.back.rightShoulder.scan_order = 31
+
+graft.bud region.back.leftUpperArm.scan_order = 40
+graft.bud region.back.rightUpperArm.scan_order = 41
+
+graft.bud region.back.upperBack.scan_order = 50
+graft.bud region.back.midBack.scan_order = 60
+graft.bud region.back.lowerBack.scan_order = 70
+graft.bud region.back.sacrum.scan_order = 80
+
+graft.bud region.back.leftGlute.scan_order = 90
+graft.bud region.back.rightGlute.scan_order = 91
+
+graft.bud region.back.leftHamstring.scan_order = 100
+graft.bud region.back.rightHamstring.scan_order = 101
+
+graft.bud region.back.leftKnee.scan_order = 110
+graft.bud region.back.rightKnee.scan_order = 111
+
+graft.bud region.back.leftLowerLeg.scan_order = 120
+graft.bud region.back.rightLowerLeg.scan_order = 121
+
+graft.bud region.back.leftFoot.scan_order = 130
+graft.bud region.back.rightFoot.scan_order = 131

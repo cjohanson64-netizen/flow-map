@@ -1,0 +1,341 @@
+.details-panel__header {
+  border-bottom: 1px solid var(--flow-border);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+}
+
+.details-panel__body {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.details-panel__guided-bar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.details-panel__guided-btn {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-control-border);
+  border-radius: 6px;
+  color: var(--flow-control-text);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.details-panel__guided-meta {
+  color: var(--flow-text-muted);
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+.details-panel__h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.details-panel__insights-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.details-panel__save-session-btn {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-control-border);
+  border-radius: 6px;
+  color: var(--flow-control-text);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.details-panel__save-session-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.details-panel__checkin-card,
+.details-panel__connection-card,
+.details-panel__group {
+  background: var(--flow-surface-soft);
+  border: 1px solid var(--flow-border);
+  border-radius: 8px;
+}
+
+.details-panel__checkin-card,
+.details-panel__connection-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.details-panel__checkin-label {
+  color: var(--flow-text-muted);
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.details-panel__note-input {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-control-border);
+  border-radius: 6px;
+  color: var(--flow-control-text);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 8px;
+  resize: vertical;
+}
+
+.details-panel__intensity-grid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.details-panel__intensity-box {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-control-border);
+  border-radius: 4px;
+  color: var(--flow-control-text-muted);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.details-panel__intensity-box--active {
+  background: var(--flow-control-bg-active);
+  border-color: var(--flow-control-border-active);
+  color: var(--flow-control-text);
+}
+
+.details-panel__checkin-footer {
+  align-items: center;
+  color: var(--flow-text-muted);
+  display: flex;
+  font-size: 11px;
+  justify-content: flex-end;
+}
+
+.details-panel__tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.details-panel__tag-chip,
+.details-panel__clear-btn {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-control-border);
+  border-radius: 6px;
+  color: var(--flow-control-text);
+  cursor: pointer;
+}
+
+.details-panel__tag-chip {
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.details-panel__tag-chip--active {
+  background: var(--flow-control-bg-active);
+  border-color: var(--flow-control-border-active);
+  color: var(--flow-control-text);
+  font-weight: 700;
+}
+
+.details-panel__clear-btn {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.details-panel__groups {
+  display: grid;
+  gap: 12px;
+}
+
+.details-panel__group {
+  padding: 10px;
+}
+
+.details-panel__group-header {
+  align-items: baseline;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.details-panel__group-title {
+  color: var(--flow-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.details-panel__group-meta {
+  color: var(--flow-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.details-panel__pathways-wrap {
+  border: 1px solid var(--flow-border);
+  border-radius: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.details-panel__pathways-title {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px;
+}
+
+.details-panel__pathway-list {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+}
+
+.details-panel__pathway-item {
+  color: var(--flow-text);
+  font-size: 12px;
+}
+
+.details-panel__cards {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.details-panel__card {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-border);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.details-panel__meta {
+  color: var(--flow-text-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.details-panel__meta-title {
+  color: var(--flow-text);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.details-panel__description {
+  color: var(--flow-text);
+  font-size: 12px;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+.details-panel__prompts {
+  margin-top: 6px;
+}
+
+.details-panel__prompt {
+  color: var(--flow-text);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.details-panel__connection-body {
+  display: grid;
+  gap: 10px;
+}
+
+.details-panel__connection-heading {
+  color: var(--flow-text);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.details-panel__connection-list {
+  display: grid;
+  gap: 6px;
+}
+
+.details-panel__connection-row {
+  align-items: center;
+  color: var(--flow-text);
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+.details-panel__connection-row-stack {
+  display: grid;
+  gap: 2px;
+}
+
+.details-panel__connection-meta {
+  color: var(--flow-text-muted);
+  font-size: 11px;
+}
+
+.details-panel__chakra-dot {
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+}
+
+.details-panel__element-badge {
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  text-transform: uppercase;
+}
+
+.details-panel__element-badge--water {
+  background: #e9f2ff;
+  border: 1px solid #9fc0ef;
+  color: #1f5fbf;
+}
+
+.details-panel__element-badge--fire {
+  background: #ffecec;
+  border: 1px solid #f0b0b0;
+  color: #b62828;
+}
+
+.details-panel__element-badge--wood {
+  background: #ecf8ec;
+  border: 1px solid #a7d9a7;
+  color: #2f7f2f;
+}
+
+.details-panel__element-badge--earth {
+  background: #fff8df;
+  border: 1px solid #e9d188;
+  color: #9a7a00;
+}
+
+.details-panel__element-badge--metal {
+  background: #f1f1f1;
+  border: 1px solid #c9c9c9;
+  color: #6f6f6f;
+}
+
+.details-panel__empty {
+  color: var(--flow-text-muted);
+  font-size: 12px;
+}

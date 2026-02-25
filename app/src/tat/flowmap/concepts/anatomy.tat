@@ -1,0 +1,56 @@
+node concepts.anatomy
+graft.leaf concepts.anatomy.pack = "overlay.anatomy.systems"
+
+# -----------------------------
+# Muscular (Upper Torso)
+# -----------------------------
+node concept.anatomy.muscular.upperTorso
+graft.branch concepts.anatomy -> concept.anatomy.muscular.upperTorso : concept
+
+graft.branch concept.anatomy.muscular.upperTorso -> pathway.anatomy.muscular.upperTorso : describes
+graft.branch concept.anatomy.muscular.upperTorso -> pathway.anatomy.muscular.upperTorso.back : describes
+
+graft.leaf concept.anatomy.muscular.upperTorso.title = "Muscular System (Upper Torso)"
+graft.leaf concept.anatomy.muscular.upperTorso.tags = ["movement","posture","stability","holding"]
+graft.leaf concept.anatomy.muscular.upperTorso.description =
+  "Supports posture and movement; this area can hold protective patterns under stress."
+graft.leaf concept.anatomy.muscular.upperTorso.prompts = [
+  "Where are you bracing without noticing?",
+  "What would soften if you felt safe?"
+]
+
+# -----------------------------
+# Skeletal (Thorax)
+# -----------------------------
+node concept.anatomy.skeletal.thorax
+graft.branch concepts.anatomy -> concept.anatomy.skeletal.thorax : concept
+
+graft.branch concept.anatomy.skeletal.thorax -> pathway.anatomy.skeletal.thorax : describes
+graft.branch concept.anatomy.skeletal.thorax -> pathway.anatomy.skeletal.thorax.back : describes
+
+graft.leaf concept.anatomy.skeletal.thorax.title = "Skeletal Support (Ribs / Thorax)"
+graft.leaf concept.anatomy.skeletal.thorax.tags = ["structure","support","breath_space"]
+graft.leaf concept.anatomy.skeletal.thorax.description =
+  "Provides structure and protection for the heart and lungs; also shapes breath capacity."
+graft.leaf concept.anatomy.skeletal.thorax.prompts = [
+  "Does your breath feel supported or restricted today?",
+  "Where could you create more space?"
+]
+
+# -----------------------------
+# Nervous (Upper Torso)
+# -----------------------------
+node concept.anatomy.nervous.upperTorso
+graft.branch concepts.anatomy -> concept.anatomy.nervous.upperTorso : concept
+
+graft.branch concept.anatomy.nervous.upperTorso -> pathway.anatomy.nervous.upperTorso : describes
+graft.branch concept.anatomy.nervous.upperTorso -> pathway.anatomy.nervous.upperTorso.back : describes
+
+graft.leaf concept.anatomy.nervous.upperTorso.title = "Nervous System (Upper Torso)"
+graft.leaf concept.anatomy.nervous.upperTorso.tags = ["signal","stress","safety","regulation"]
+graft.leaf concept.anatomy.nervous.upperTorso.description =
+  "Carries signals between body and brain; stress can show up as tension, guarding, or numbness."
+graft.leaf concept.anatomy.nervous.upperTorso.prompts = [
+  "Do you feel more activated or more shut down right now?",
+  "What helps your body feel safer?"
+]

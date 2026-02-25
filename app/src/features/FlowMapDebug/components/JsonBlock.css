@@ -1,0 +1,10 @@
+.json-block {
+  background: var(--flow-code-bg);
+  border-radius: 6px;
+  color: var(--flow-code-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  margin: 0;
+  overflow: auto;
+  padding: 12px;
+}

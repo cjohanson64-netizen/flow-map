@@ -1,0 +1,39 @@
+node flowmap : domain.flowmap
+
+graft.leaf flowmap.version = "0.1.0"
+graft.leaf flowmap.purpose = "client_self_awareness"
+graft.leaf flowmap.scope = "MVP"
+
+# Canonical Body
+node canonical.body
+graft.branch flowmap -> canonical.body : contains
+
+node canonical.body.front
+node canonical.body.back
+
+graft.branch canonical.body -> canonical.body.front : includes
+graft.branch canonical.body -> canonical.body.back  : includes
+
+# Overlay Index
+node overlays
+graft.branch flowmap -> overlays : contains
+
+node overlay.anatomy.systems
+node overlay.tcm.meridians
+node overlay.chakra.7classic
+
+graft.branch overlays -> overlay.anatomy.systems : pack
+graft.branch overlays -> overlay.tcm.meridians  : pack
+graft.branch overlays -> overlay.chakra.7classic : pack
+
+# Concept Index
+node concepts
+graft.branch flowmap -> concepts : contains
+
+node concepts.anatomy
+node concepts.tcm
+node concepts.chakra7
+
+graft.branch concepts -> concepts.anatomy : set
+graft.branch concepts -> concepts.tcm : set
+graft.branch concepts -> concepts.chakra7 : set

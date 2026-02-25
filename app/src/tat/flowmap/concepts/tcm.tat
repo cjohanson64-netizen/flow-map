@@ -1,0 +1,23 @@
+node concepts.tcm
+
+node concept.tcm.lung.metal
+
+graft.branch concepts.tcm
+  -> concept.tcm.lung.metal : concept
+
+graft.branch concept.tcm.lung.metal
+  -> pathway.tcm.lung : describes
+
+graft.leaf concept.tcm.lung.metal.title =
+  "Lung Meridian (Metal)"
+
+graft.leaf concept.tcm.lung.metal.tags =
+  ["metal","breath","boundaries","release","grief"]
+
+graft.leaf concept.tcm.lung.metal.description =
+  "Often associated with breath, letting go, and boundaries."
+
+graft.leaf concept.tcm.lung.metal.prompts = [
+  "What are you ready to release today?",
+  "Where do you need more space or breath?"
+]

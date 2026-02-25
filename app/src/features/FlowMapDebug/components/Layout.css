@@ -1,0 +1,81 @@
+.flow-layout {
+  --flow-bg: #0b1220;
+  --flow-surface: #111a2a;
+  --flow-surface-soft: #0f1726;
+  --flow-border: #243247;
+  --flow-border-soft: #33445c;
+  --flow-text: #d5e1ef;
+  --flow-text-muted: #97a9be;
+  --flow-control-bg: #162236;
+  --flow-control-bg-muted: #101a2a;
+  --flow-control-bg-active: #203451;
+  --flow-control-border: #334963;
+  --flow-control-border-active: #6d9ad1;
+  --flow-control-text: #d8e6f7;
+  --flow-control-text-muted: #a6b7cb;
+  --flow-selected-bg: #1f314a;
+  --flow-code-bg: #0f1720;
+  --flow-code-text: #d7e3f4;
+
+  background: var(--flow-bg);
+  box-sizing: border-box;
+  color: var(--flow-text);
+  display: grid;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  gap: 16px;
+  grid-template-columns: minmax(280px, 420px) minmax(320px, 520px) minmax(280px, 420px);
+  justify-content: center;
+  min-height: 0;
+  padding: 16px;
+}
+
+.flow-layout__left,
+.flow-layout__middle,
+.flow-layout__right {
+  background: var(--flow-surface);
+  border: 1px solid var(--flow-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.flow-layout--light {
+  --flow-bg: #f6f8fb;
+  --flow-surface: #ffffff;
+  --flow-surface-soft: #fafcff;
+  --flow-border: #e3e7ec;
+  --flow-border-soft: #d4dbe3;
+  --flow-text: #1e2a36;
+  --flow-text-muted: #5f6f80;
+  --flow-control-bg: #ffffff;
+  --flow-control-bg-muted: #f7f9fc;
+  --flow-control-bg-active: #e8f1ff;
+  --flow-control-border: #cfd9e5;
+  --flow-control-border-active: #7fa8e8;
+  --flow-control-text: #203040;
+  --flow-control-text-muted: #5f6f80;
+  --flow-selected-bg: #f2f7ff;
+  --flow-code-bg: #0f1720;
+  --flow-code-text: #d7e3f4;
+}
+
+@media (max-width: 1280px) {
+  .flow-layout {
+    grid-template-columns: minmax(260px, 1fr) minmax(320px, 1fr);
+  }
+
+  .flow-layout__right {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .flow-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-layout__left,
+  .flow-layout__middle,
+  .flow-layout__right {
+    grid-column: 1 / -1;
+  }
+}

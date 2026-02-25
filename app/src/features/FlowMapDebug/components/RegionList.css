@@ -1,0 +1,42 @@
+.region-list__header {
+  border-bottom: 1px solid var(--flow-border);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+}
+
+.region-list__list {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+}
+
+.region-list__item {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--flow-border);
+  color: var(--flow-text);
+  cursor: pointer;
+  display: block;
+  padding: 10px 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.region-list__item--selected {
+  background: var(--flow-selected-bg);
+}
+
+.region-list__name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.region-list__meta {
+  color: var(--flow-text-muted);
+  font-size: 12px;
+  margin-top: 4px;
+  text-transform: capitalize;
+}
