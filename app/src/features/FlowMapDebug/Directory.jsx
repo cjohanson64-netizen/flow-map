@@ -3,6 +3,7 @@ import Layout from "./components/Layout.jsx";
 import BodyMapCanvas from "./components/BodyMapCanvas.jsx";
 import DetailsPanel from "./components/DetailsPanel.jsx";
 import HistoryPanel from "./components/HistoryPanel.jsx";
+import MobileTabBar from "./components/MobileTabBar.jsx";
 import JsonBlock from "./components/JsonBlock.jsx";
 import { loadTatGraph } from "./tat/tatAdapter.js";
 import { loadCheckins, saveCheckins } from "./storage/checkinsStorage.js";
@@ -17,6 +18,7 @@ import "./Directory.css";
 const rootTatUrl = "/tat/flowmap/root.tat";
 const MERIDIANS_OVERLAY_STORAGE_KEY = "flowmap.ui.showMeridiansOverlay.v1";
 const HISTORY_STORAGE_KEY = "flowmap.history.v1";
+const MOBILE_BREAKPOINT_QUERY = "(max-width: 899px)";
 
 function loadHistory() {
   if (typeof window === "undefined") return [];
@@ -63,6 +65,11 @@ export default function FlowMapDebugDirectory({ theme = "dark" }) {
   const [scanIndex, setScanIndex] = useState(0);
   const [checkins, setCheckins] = useState(() => loadCheckins());
   const [history, setHistory] = useState(() => loadHistory());
+  const [mobileTab, setMobileTab] = useState("body");
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia(MOBILE_BREAKPOINT_QUERY).matches;
+  });
   const [enabledPacks, setEnabledPacks] = useState({
     "overlay.anatomy.systems": true,
     "overlay.chakra.7classic": true,
@@ -112,6 +119,15 @@ export default function FlowMapDebugDirectory({ theme = "dark" }) {
       showMeridiansOverlay ? "1" : "0",
     );
   }, [showMeridiansOverlay]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const media = window.matchMedia(MOBILE_BREAKPOINT_QUERY);
+    const onChange = (event) => setIsMobile(event.matches);
+    setIsMobile(media.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -256,51 +272,76 @@ export default function FlowMapDebugDirectory({ theme = "dark" }) {
     return <div className="directory-status">Loading FlowMap graph...</div>;
   }
 
+  const bodyPanel = (
+    <BodyMapCanvas
+      regions={regions}
+      graph={graph}
+      selectedId={selectedRegionId}
+      onSelect={selectRegion}
+      view={view}
+      onViewChange={setView}
+      activePathways={activePathways}
+      enabledPacks={enabledPacks}
+      onTogglePack={onTogglePack}
+      showMeridiansOverlay={showMeridiansOverlay}
+      onToggleMeridiansOverlay={() => setShowMeridiansOverlay((v) => !v)}
+    />
+  );
+
+  const insightsPanel = (
+    <div className="directory-insights-column">
+      <DetailsPanel
+        selectedRegionId={selectedRegionId}
+        selectedRegionName={selectedRegionName}
+        onGuidedPrev={onGuidedPrev}
+        onGuidedNext={onGuidedNext}
+        onGuidedRestart={onGuidedRestart}
+        scanIndex={scanIndex}
+        scanCount={guidedOrderedRegions.length}
+        pathways={pathways}
+        concepts={concepts}
+        insights={insights}
+        graph={graph}
+        checkins={checkins}
+        onUpdateCheckin={onUpdateCheckin}
+        onSaveSession={onSaveSession}
+      />
+    </div>
+  );
+
+  const historyPanel = (
+    <HistoryPanel
+      history={history}
+      onDeleteEntry={onDeleteHistoryEntry}
+      onClearAll={onClearHistory}
+    />
+  );
+
+  if (isMobile) {
+    return (
+      <div className="directory-mobile">
+        <div className="directory-mobile__panel">
+          {mobileTab === "body" ? (
+            <div className="directory-mobile-panel directory-mobile-panel--body">{bodyPanel}</div>
+          ) : null}
+          {mobileTab === "insights" ? (
+            <div className="directory-mobile-panel directory-mobile-panel--insights">{insightsPanel}</div>
+          ) : null}
+          {mobileTab === "history" ? (
+            <div className="directory-mobile-panel directory-mobile-panel--history">{historyPanel}</div>
+          ) : null}
+        </div>
+        <MobileTabBar activeTab={mobileTab} onChange={setMobileTab} />
+      </div>
+    );
+  }
+
   return (
     <Layout
       theme={theme}
-      left={
-        <BodyMapCanvas
-          regions={regions}
-          graph={graph}
-          selectedId={selectedRegionId}
-          onSelect={selectRegion}
-          view={view}
-          onViewChange={setView}
-          activePathways={activePathways}
-          enabledPacks={enabledPacks}
-          onTogglePack={onTogglePack}
-          showMeridiansOverlay={showMeridiansOverlay}
-          onToggleMeridiansOverlay={() => setShowMeridiansOverlay((v) => !v)}
-        />
-      }
-      middle={
-        <div className="directory-insights-column">
-          <DetailsPanel
-            selectedRegionId={selectedRegionId}
-            selectedRegionName={selectedRegionName}
-            onGuidedPrev={onGuidedPrev}
-            onGuidedNext={onGuidedNext}
-            onGuidedRestart={onGuidedRestart}
-            scanIndex={scanIndex}
-            scanCount={guidedOrderedRegions.length}
-            pathways={pathways}
-            concepts={concepts}
-            insights={insights}
-            graph={graph}
-            checkins={checkins}
-            onUpdateCheckin={onUpdateCheckin}
-            onSaveSession={onSaveSession}
-          />
-        </div>
-      }
-      right={
-        <HistoryPanel
-          history={history}
-          onDeleteEntry={onDeleteHistoryEntry}
-          onClearAll={onClearHistory}
-        />
-      }
+      left={bodyPanel}
+      middle={insightsPanel}
+      right={historyPanel}
     />
   );
 }

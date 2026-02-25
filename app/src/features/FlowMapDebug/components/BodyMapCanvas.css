@@ -64,6 +64,7 @@
   border-radius: 8px;
   height: auto;
   max-width: 420px;
+  touch-action: manipulation;
   width: 100%;
 }
 
@@ -74,8 +75,20 @@
 
 .body-map__region-hit {
   cursor: pointer;
+  pointer-events: all;
 }
 
 .body-map__region-selected {
   fill: url(#regionOverlayGradientSelected);
+}
+
+.directory-mobile-panel--body .body-map {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.directory-mobile-panel--body .body-map__canvas-wrap {
+  align-content: center;
+  min-height: min(70vh, 620px);
 }

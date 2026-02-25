@@ -44,6 +44,34 @@
   height: 100%;
 }
 
+.directory-mobile {
+  display: grid;
+  min-height: 100vh;
+}
+
+.directory-mobile__panel {
+  min-height: 0;
+  padding-bottom: calc(78px + env(safe-area-inset-bottom));
+}
+
+.directory-mobile-panel {
+  background: var(--flow-surface);
+  border: 1px solid var(--flow-border);
+  border-radius: 8px;
+  margin: 12px;
+  overflow: hidden;
+}
+
+.directory-mobile-panel--body {
+  min-height: min(70vh, 620px);
+}
+
+.directory-mobile-panel--insights,
+.directory-mobile-panel--history {
+  max-height: calc(100vh - 180px - env(safe-area-inset-bottom));
+  overflow: auto;
+}
+
 .directory-mode-btn {
   background: var(--flow-control-bg);
   border: 1px solid var(--flow-control-border);

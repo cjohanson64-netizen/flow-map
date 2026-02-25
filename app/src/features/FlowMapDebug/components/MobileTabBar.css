@@ -1,0 +1,29 @@
+.mobile-tab-bar {
+  background: var(--flow-surface);
+  border-top: 1px solid var(--flow-border);
+  bottom: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  left: 0;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  position: fixed;
+  right: 0;
+  z-index: 40;
+}
+
+.mobile-tab-bar__btn {
+  background: var(--flow-control-bg);
+  border: 1px solid var(--flow-control-border);
+  border-radius: 8px;
+  color: var(--flow-control-text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 8px;
+}
+
+.mobile-tab-bar__btn--active {
+  background: var(--flow-control-bg-active);
+  border-color: var(--flow-control-border-active);
+}
