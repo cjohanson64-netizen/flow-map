@@ -66,20 +66,26 @@ function normalizeGraphV2(rawGraph, sourceUrl) {
   };
 }
 
-function toBaseDir(rootTatUrl) {
+function toBaseDirUrl(rootTatUrl) {
+  const safeRoot = "/tat/flowmap/root.tat";
   const normalized = String(rootTatUrl || "").trim();
-  if (!normalized) return "/tat/flowmap/";
-  const idx = normalized.lastIndexOf("/");
-  if (idx < 0) return "/tat/flowmap/";
-  return `${normalized.slice(0, idx + 1)}`;
+  const chosenRoot =
+    normalized && !normalized.startsWith("data:") ? normalized : safeRoot;
+  if (typeof window !== "undefined") {
+    return new URL("/tat/flowmap/", window.location.href);
+  }
+  const idx = chosenRoot.lastIndexOf("/");
+  const basePath = idx >= 0 ? chosenRoot.slice(0, idx + 1) : "/tat/flowmap/";
+  return new URL(basePath, "http://localhost");
 }
 
 export async function loadTatGraph({ rootTatUrl }) {
-  const baseDir = toBaseDir(rootTatUrl);
+  const baseDirUrl = toBaseDirUrl(rootTatUrl);
 
   const graphs = await Promise.all(
     FLOWMAP_TAT_PATHS.map(async (relativePath) => {
-      const fileUrl = `${baseDir}${relativePath}`;
+      const cleanPath = String(relativePath).replace(/^\.?\//, "");
+      const fileUrl = new URL(cleanPath, baseDirUrl).toString();
       const res = await fetch(fileUrl);
       if (!res.ok) {
         throw new Error(`Failed to load TAT file: ${fileUrl}`);
